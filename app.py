@@ -71,11 +71,11 @@ def vehicle_lookup():
         d = {k.lower(): v for k, v in rd.items() if v and str(v).strip() not in ("", "NA", "None", "0", "null")}
 
         response = {
-            "credit_top": "@HYPERMX7",
+            "credit_top": "@RjComRed",
             "status": "success",
             "vehicle_number": vehicle_number,
             "data": d,
-            "credit_bottom": "@HYPERMX7"
+            "credit_bottom": "@RjComRed"
         }
         return jsonify(response)
 
