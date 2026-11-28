@@ -30,10 +30,10 @@ def vehicle_lookup():
     vehicle_number = request.args.get('number', '').strip().upper()
     if not vehicle_number:
         return jsonify({
-            "credit_top": "@HYPERMX7",
+            "credit_top": "@RjComRed",
             "status": "error",
             "error": "Vehicle number required (e.g., /vehicle?number=DL1ABC1234)",
-            "credit_bottom": "@HYPERMX7"
+            "credit_bottom": "@RjComRed"
         }), 400
 
     payload = {
@@ -48,10 +48,10 @@ def vehicle_lookup():
             data = r.json()
         except Exception:
             return jsonify({
-                "credit_top": "@HYPERMX7",
+                "credit_top": "@RjComRed",
                 "status": "error",
                 "error": "Invalid response from server",
-                "credit_bottom": "@HYPERMX7"
+                "credit_bottom": "@RjComRed"
             }), 502
 
         rd = data.get("response", {})
@@ -61,10 +61,10 @@ def vehicle_lookup():
 
         if sc != 200 or not rd:
             return jsonify({
-                "credit_top": "@HYPERMX7",
+                "credit_top": "@RjComRed",
                 "status": "error",
                 "error": f"No data found (status {sc}). Check vehicle number.",
-                "credit_bottom": "@HYPERMX7"
+                "credit_bottom": "@RjComRed"
             }), 404
 
         # Lowercase keys and remove junk values
@@ -81,34 +81,34 @@ def vehicle_lookup():
 
     except requests.exceptions.Timeout:
         return jsonify({
-            "credit_top": "@HYPERMX7",
+            "credit_top": "@RjComRed",
             "status": "error",
             "error": "Request timed out. Server may be slow.",
-            "credit_bottom": "@HYPERMX7"
+            "credit_bottom": "@RjComRed"
         }), 504
     except requests.exceptions.RequestException as e:
         return jsonify({
-            "credit_top": "@HYPERMX7",
+            "credit_top": "@RjComRed",
             "status": "error",
             "error": f"Network error: {e}",
-            "credit_bottom": "@HYPERMX7"
+            "credit_bottom": "@RjComRed"
         }), 502
     except Exception as e:
         return jsonify({
-            "credit_top": "@HYPERMX7",
+            "credit_top": "@RjComRed",
             "status": "error",
             "error": str(e),
-            "credit_bottom": "@HYPERMX7"
+            "credit_bottom": "@RjComRed"
         }), 500
 
 @app.route('/')
 def home():
     return jsonify({
-        "credit_top": "@HYPERMX7",
+        "credit_top": "@RjComRed",
         "app": "Vehicle Owner Details API (SMC Insurance)",
         "usage": "/vehicle?number=DL1ABC1234",
         "note": "Cookie may expire; renew from SMC insurance website if needed.",
-        "credit_bottom": "@HYPERMX7"
+        "credit_bottom": "@RjComRed"
     })
 
 if __name__ == '__main__':
